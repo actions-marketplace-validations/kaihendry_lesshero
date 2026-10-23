@@ -13,17 +13,19 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           check-latest: true
-          go-version: 'stable'
+          go-version-file: go.mod
       - name: Test
         run: go test -v ./...
       - name: build
         run: go build
       - name: show help
         run: ./lesshero -h
-      - uses: golangci/golangci-lint-action@v6
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: latest

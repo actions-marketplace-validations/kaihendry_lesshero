@@ -15,7 +15,7 @@ a diet!
 
 ## Install
 
-Assuming you have a Go runtime installed:
+With Go 1.27 or later installed:
 
     go install github.com/kaihendry/lesshero@latest
 
@@ -26,7 +26,17 @@ Assuming you have a Go runtime installed:
 Explicit usage:
 
     lesshero /path/to/a/full/git/checkout > sloc.jsonl
-    cat sloc.jsonl | lesshero -o chart.html
+    lesshero -o chart.html sloc.jsonl
+
+Exclude data files from the entire history:
+
+    lesshero -ignore all.json,static/all.json /path/to/a/full/git/checkout
+
+Paths are exact, relative to the repository root, and separated by commas.
+Include previous names when a file has moved. The same exclusions apply to every
+commit, including additions, deletions, and renames. No files or Git history are
+changed. When reading existing JSONL, counts have already been computed; apply
+`-ignore` when generating the JSONL from the repository.
 
 ### Docker
 
@@ -40,3 +50,11 @@ Explicit usage:
 ## Create a SLOC chart via a GitHub action
 
 First you need to enable Github Pages with the source of **Github Actions**.
+
+The action accepts the same exclusions through its `ignore` input:
+
+```yaml
+- uses: kaihendry/lesshero@main
+  with:
+    ignore: all.json,static/all.json
+```
